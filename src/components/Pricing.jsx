@@ -5,9 +5,9 @@ import { openWhatsApp } from "../lib/links";
 const PACKAGES = [
   {
     name: "Revitalize & Release: Deep Tissue",
-    price1: "LKR 8,000",
+    price1: "LKR 10,000",
     time1: "60 Mins",
-    price2: "LKR 10,000",
+    price2: "LKR 13,000",
     time2: "90 Mins",
     features: [
       "Foot, Calf & Thigh Muscle Relief",
@@ -19,9 +19,9 @@ const PACKAGES = [
   },
   {
     name: "Surf Zen",
-    price1: "LKR 7,000",
+    price1: "LKR 8,000",
     time1: "60 Mins",
-    price2: "LKR 9,000",
+    price2: "LKR 10,000",
     time2: "90 Mins",
     features: [
       "Back, Neck & Shoulder Focus",
@@ -33,9 +33,9 @@ const PACKAGES = [
   },
   {
     name: "The Lot",
-    price1: "LKR 9,000",
+    price1: "LKR 10,000",
     time1: "90 Mins",
-    price2: "LKR 12,000",
+    price2: "LKR 14,000",
     time2: "120 Mins",
     features: [
       "Fully Customized Full-Body Massage",
