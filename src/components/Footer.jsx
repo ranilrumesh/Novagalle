@@ -1,57 +1,80 @@
-import { Facebook, Instagram, Twitter } from "lucide-react";
+import { Facebook, Instagram, Mail, Phone } from "lucide-react";
+import { IMAGES, SITE } from "../data/site";
 
-const SOCIAL_LINKS = [
-  {
-    href: "https://www.facebook.com/share/1C42rvVqAV/?mibextid=wwXIfr",
-    label: "Facebook",
-    icon: Facebook,
-  },
-  {
-    href: "https://www.instagram.com/novagalle?igsh=M3F6eWE0ZjJicm0w",
-    label: "Instagram",
-    icon: Instagram,
-  },
-  { href: "#", label: "Twitter", icon: Twitter },
+const LINKS = [
+  ["Treatments & prices", "#treatments"],
+  ["Treatment finder", "#finder"],
+  ["Book a visit", "#book"],
+  ["About us", "#about"],
+  ["FAQ", "#faq"],
+  ["Contact", "#contact"],
 ];
 
 export default function Footer() {
   return (
-    <footer className="bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-900 pt-16 pb-8">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-6 mb-12">
-          <div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">
-              Novagalle Wellness
-            </span>
-            <p className="text-slate-500 mt-2 text-sm">
-              Luxury Ayurvedic Wellness in Galle.
-            </p>
+    <footer className="border-t border-cream-300 bg-cream-200/50 pb-28 pt-16 md:pb-10">
+      <div className="container grid gap-10 md:grid-cols-3">
+        <div>
+          <div className="flex items-center gap-3">
+            <img src={IMAGES.logo} alt="" className="h-12 w-12 rounded-full" loading="lazy" />
+            <span className="font-serif text-2xl font-semibold text-forest-900">{SITE.name}</span>
           </div>
-
-          <div className="flex gap-6">
-            {SOCIAL_LINKS.map((social) => (
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink/65">
+            Ayurvedic massage and spa treatments in Galle, Sri Lanka. Open daily 9 AM – 10 PM.
+          </p>
+          <div className="mt-5 flex gap-3">
+            {[
+              [SITE.social.facebook, Facebook, "Facebook"],
+              [SITE.social.instagram, Instagram, "Instagram"],
+            ].map(([href, Icon, label]) => (
               <a
-                key={social.label}
-                href={social.href}
-                className="p-2 rounded-full bg-slate-100 dark:bg-slate-900 hover:bg-emerald-100 hover:text-emerald-600 transition-colors"
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${SITE.name} on ${label}`}
+                className="grid h-10 w-10 place-items-center rounded-full bg-forest-800 text-cream transition-colors hover:bg-gold-500 hover:text-forest-950"
               >
-                <social.icon className="h-5 w-5" />
+                <Icon className="h-4 w-4" />
               </a>
             ))}
           </div>
         </div>
 
-        <div className="border-t border-slate-100 dark:border-slate-900 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-slate-400">
-          <p>© 2025 Novagalle Wellness. All rights reserved.</p>
-          <div className="flex gap-4 mt-4 md:mt-0">
-            <a href="#" className="hover:text-emerald-600">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-emerald-600">
-              Terms of Service
-            </a>
-          </div>
+        <nav aria-label="Footer">
+          <h2 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Explore</h2>
+          <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
+            {LINKS.map(([label, href]) => (
+              <li key={href}>
+                <a href={href} className="text-ink/70 hover:text-forest-700">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="font-sans text-xs font-bold uppercase tracking-[0.2em] text-gold-600">Get in touch</h2>
+          <ul className="mt-4 space-y-2 text-sm text-ink/70">
+            <li>
+              <a href={`tel:${SITE.phoneIntl}`} className="inline-flex items-center gap-2 hover:text-forest-700">
+                <Phone className="h-4 w-4" /> {SITE.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-2 hover:text-forest-700">
+                <Mail className="h-4 w-4" /> {SITE.email}
+              </a>
+            </li>
+            <li>
+              {SITE.address.street}, {SITE.address.city} {SITE.address.postcode}
+            </li>
+          </ul>
         </div>
+      </div>
+      <div className="container mt-12 border-t border-cream-300 pt-6 text-center text-xs text-ink/50">
+        © {new Date().getFullYear()} {SITE.name}, Galle, Sri Lanka. All rights reserved.
       </div>
     </footer>
   );

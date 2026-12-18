@@ -1,140 +1,137 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Moon, Sun, X } from "lucide-react";
-import { Button } from "./ui/button";
-import { WHATSAPP_BOOKING_URL, openWhatsApp } from "../lib/links";
-
-const LOGO_SRC = "/assets/novagalle-logo-9sCz3Ow7.png";
+import { Menu, ShoppingBag, X } from "lucide-react";
+import { IMAGES } from "../data/site";
+import { useBooking } from "../context/BookingContext";
 
 const NAV_LINKS = [
-  { name: "Home", href: "#hero" },
+  { name: "Treatments", href: "#treatments" },
+  { name: "Find Yours", href: "#finder" },
   { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Pricing", href: "#pricing" },
   { name: "Gallery", href: "#gallery" },
+  { name: "Reviews", href: "#reviews" },
+  { name: "FAQ", href: "#faq" },
   { name: "Contact", href: "#contact" },
 ];
 
-export default function Navbar({ darkMode, toggleTheme }) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const { count } = useBooking();
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const bookAppointment = () => window.open(WHATSAPP_BOOKING_URL, "_blank");
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
+  const solid = scrolled || open;
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-md py-4"
-          : "bg-transparent py-6"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        solid ? "bg-cream/90 py-3 shadow-soft backdrop-blur-lg" : "bg-transparent py-5"
       }`}
     >
-      <div className="container mx-auto px-4 flex justify-between items-center">
-        <a href="#" className="flex items-center gap-2 group">
+      <nav className="container flex items-center justify-between" aria-label="Main">
+        <a href="#top" className="flex items-center gap-3" aria-label="Nova Galle Wellness, home">
           <img
-            src={LOGO_SRC}
-            alt="Novagalle Wellness Logo"
-            className="h-10 w-10 object-contain"
+            src={IMAGES.logo}
+            alt=""
+            width="44"
+            height="44"
+            className="h-11 w-11 rounded-full ring-1 ring-gold-400/60"
           />
-          <span className="text-2xl font-bold bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">
-            Novagalle Wellness
+          <span className="leading-none">
+            <span
+              className={`block font-serif text-xl font-semibold tracking-wide transition-colors ${solid ? "text-forest-900" : "text-cream"}`}
+            >
+              Nova Galle
+            </span>
+            <span className="block text-[10px] font-bold uppercase tracking-[0.35em] text-gold-500">
+              Wellness
+            </span>
           </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <ul className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-sm font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-            >
-              {link.name}
-            </a>
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className={`relative text-sm font-medium transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-gold-400 after:transition-all hover:after:w-full ${
+                  solid ? "text-forest-900 hover:text-forest-600" : "text-cream/90 hover:text-cream"
+                }`}
+              >
+                {link.name}
+              </a>
+            </li>
           ))}
-          <Button
-            onClick={toggleTheme}
-            size="icon"
-            variant="ghost"
-            className="rounded-full hover:bg-emerald-50 dark:hover:bg-emerald-900/20"
-          >
-            {darkMode ? (
-              <Sun className="h-5 w-5 text-yellow-500" />
-            ) : (
-              <Moon className="h-5 w-5 text-emerald-600" />
-            )}
-          </Button>
-          <Button
-            onClick={bookAppointment}
-            className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-6"
-          >
-            Book Appointment
-          </Button>
-        </div>
+        </ul>
 
-        <div className="md:hidden flex items-center gap-4">
-          <Button
-            onClick={toggleTheme}
-            size="icon"
-            variant="ghost"
-            className="rounded-full"
-          >
-            {darkMode ? (
-              <Sun className="h-5 w-5" />
-            ) : (
-              <Moon className="h-5 w-5" />
+        <div className="flex items-center gap-3">
+          <a href="#book" className="btn-gold relative hidden sm:inline-flex">
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            Book Now
+            {count > 0 && (
+              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-forest-800 px-1 text-[11px] text-cream ring-2 ring-cream">
+                {count}
+              </span>
             )}
-          </Button>
-          <Button
-            size="icon"
-            variant="ghost"
-            onClick={() => setMobileOpen((open) => !open)}
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((o) => !o)}
+            className={`rounded-full p-2 lg:hidden ${solid ? "text-forest-900" : "text-cream"}`}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
           >
-            {mobileOpen ? (
-              <X className="h-6 w-6" />
-            ) : (
-              <Menu className="h-6 w-6" />
-            )}
-          </Button>
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
-      </div>
+      </nav>
 
       <AnimatePresence>
-        {mobileOpen && (
+        {open && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
+            animate={{ opacity: 1, height: "100vh" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800"
+            className="overflow-hidden bg-cream lg:hidden"
           >
-            <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
-              {NAV_LINKS.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="text-lg font-medium py-2 border-b border-slate-50 dark:border-slate-800"
+            <ul className="container flex flex-col gap-1 py-6">
+              {NAV_LINKS.map((link, i) => (
+                <motion.li
+                  key={link.href}
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.04 * i }}
                 >
-                  {link.name}
-                </a>
+                  <a
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="block border-b border-cream-300 py-4 font-serif text-2xl text-forest-900"
+                  >
+                    {link.name}
+                  </a>
+                </motion.li>
               ))}
-              <Button
-                onClick={bookAppointment}
-                className="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-6"
-              >
-                Book Appointment
-              </Button>
-            </div>
+              <li className="pt-6">
+                <a href="#book" onClick={() => setOpen(false)} className="btn-gold w-full py-4">
+                  Book Now {count > 0 && `(${count})`}
+                </a>
+              </li>
+            </ul>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </header>
   );
 }

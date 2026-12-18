@@ -1,0 +1,11 @@
+{
+  "name": "Nova Galle Wellness",
+  "short_name": "Nova Galle",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf6ee",
+  "theme_color": "#0d2c1b",
+  "icons": [
+    { "src": "/assets/novagalle-logo-9sCz3Ow7.png", "sizes": "301x301", "type": "image/png" }
+  ]
+}

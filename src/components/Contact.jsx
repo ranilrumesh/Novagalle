@@ -1,77 +1,98 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { Button } from "./ui/button";
-import { DIRECTIONS_URL } from "../lib/links";
-
-const CONTACT_DETAILS = [
-  {
-    icon: MapPin,
-    title: "Address",
-    value: "26/5 Pettigala Waththa, Cross Road, Galle 80000, Sri Lanka",
-  },
-  { icon: Phone, title: "Phone", value: "+94 76 620 0370" },
-  { icon: Mail, title: "Email", value: "info@novagalle.com" },
-  { icon: Clock, title: "Open Hours", value: "Daily: 9:00 AM - 10:00 PM" },
-];
-
-const MAP_SRC =
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3967.6866116398273!2d80.2221593!3d6.037671799999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x49940686360ff29d%3A0x1011183391f70595!2sNovagalle%20Wellness!5e0!3m2!1sen!2slk!4v1767013335280!5m2!1sen!2slk";
+import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
+import { SITE, whatsappLink } from "../data/site";
+import { useOpenStatus } from "../hooks/use-open-status";
+import Reveal from "./Reveal";
 
 export default function Contact() {
+  const isOpen = useOpenStatus();
+  const details = [
+    {
+      icon: MapPin,
+      title: "Address",
+      value: `${SITE.address.street}, ${SITE.address.city} ${SITE.address.postcode}, ${SITE.address.country}`,
+      href: SITE.directionsUrl,
+    },
+    { icon: Phone, title: "Phone / WhatsApp", value: SITE.phoneDisplay, href: `tel:${SITE.phoneIntl}` },
+    { icon: Mail, title: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
+    { icon: Clock, title: "Opening hours", value: SITE.hours.label },
+  ];
+
   return (
-    <section id="contact" className="py-20 bg-white dark:bg-slate-950">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 rounded-[30px] overflow-hidden bg-[#F4F7FE] dark:bg-slate-900 p-8 md:p-12">
-          <div>
-            <span className="text-emerald-600 font-bold uppercase tracking-wide text-sm">
-              Visit Us
-            </span>
-            <h2 className="text-3xl md:text-4xl font-bold mb-6 text-slate-800 dark:text-white">
-              Finding Serenity is Easy
+    <section id="contact" className="pb-24 md:pb-32">
+      <div className="container">
+        <Reveal className="grid overflow-hidden rounded-[2.5rem] bg-forest-900 text-cream shadow-soft lg:grid-cols-2">
+          <div className="p-8 md:p-14">
+            <span className="eyebrow text-gold-300">Visit us</span>
+            <h2 className="mt-3 text-4xl font-semibold leading-tight md:text-5xl">
+              Your calm corner in Galle
             </h2>
-            <p className="text-slate-600 dark:text-slate-400 mb-8">
-              We are located just 5 minutes from the Galle Fort, overlooking
-              the beautiful Indian Ocean.
-            </p>
+            <div className="gold-rule my-6" />
+            <address className="not-italic">
+              <ul className="space-y-5">
+                {details.map((d) => {
+                  const Inner = (
+                    <>
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cream/10 text-gold-300">
+                        <d.icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span>
+                        <span className="block text-xs uppercase tracking-widest text-cream/50">{d.title}</span>
+                        <span className="mt-0.5 block font-medium">{d.value}</span>
+                        {d.title === "Opening hours" && isOpen !== null && (
+                          <span className={`mt-1 block text-xs ${isOpen ? "text-green-300" : "text-cream/50"}`}>
+                            {isOpen ? "● Open now" : "● Closed now"}
+                          </span>
+                        )}
+                      </span>
+                    </>
+                  );
+                  return (
+                    <li key={d.title}>
+                      {d.href ? (
+                        <a
+                          href={d.href}
+                          target={d.href.startsWith("http") ? "_blank" : undefined}
+                          rel="noopener noreferrer"
+                          className="flex items-start gap-4 hover:text-gold-200"
+                        >
+                          {Inner}
+                        </a>
+                      ) : (
+                        <div className="flex items-start gap-4">{Inner}</div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </address>
 
-            <div className="space-y-6">
-              {CONTACT_DETAILS.map((detail) => (
-                <div key={detail.title} className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-full bg-white dark:bg-slate-800 flex items-center justify-center text-emerald-600 shadow-sm shrink-0">
-                    <detail.icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-800 dark:text-white">
-                      {detail.title}
-                    </h4>
-                    <p className="text-sm text-slate-500">{detail.value}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8">
-              <Button
-                onClick={() => window.open(DIRECTIONS_URL, "_blank")}
-                className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white rounded-full px-8 py-6"
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <a href={SITE.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn-gold">
+                <Navigation className="h-4 w-4" /> Get directions
+              </a>
+              <a
+                href={whatsappLink(`Hello ${SITE.name}, I have a question.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost text-cream"
               >
-                Get Directions
-              </Button>
+                <MessageCircle className="h-4 w-4" /> Chat on WhatsApp
+              </a>
             </div>
           </div>
 
-          <div className="h-[400px] lg:h-auto rounded-[24px] overflow-hidden shadow-lg relative bg-slate-200">
+          <div className="relative min-h-[380px] bg-forest-800">
             <iframe
-              src={MAP_SRC}
-              width="100%"
-              height="100%"
+              src={SITE.mapEmbed}
+              title="Map showing Nova Galle Wellness in Galle"
+              className="absolute inset-0 h-full w-full grayscale-[30%]"
               style={{ border: 0 }}
-              allowFullScreen=""
               loading="lazy"
+              allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
-              title="Galle Map"
             />
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

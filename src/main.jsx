@@ -1,5 +1,15 @@
-import { createRoot } from "react-dom/client";
+import { StrictMode } from "react";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.jsx";
 import "./index.css";
 
-createRoot(document.getElementById("root")).render(<App />);
+const container = document.getElementById("root");
+const app = (
+  <StrictMode>
+    <App />
+  </StrictMode>
+);
+
+// The production build pre-renders the page into #root (see scripts/prerender.js).
+if (container.firstElementChild) hydrateRoot(container, app);
+else createRoot(container).render(app);
